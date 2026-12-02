@@ -84,6 +84,9 @@ export declare const makeCommunitiesSocket: (config: SocketConfig) => {
     devicesMutex: {
         mutex<T>(code: () => Promise<T> | T): Promise<T>;
     };
+    setThemeGroup: (jid: string, content: import("../Utils/chat-theme.js").ChatThemeContent, options?: any) => Promise<any>;
+    setThemGroup: (jid: string, content: import("../Utils/chat-theme.js").ChatThemeContent, options?: any) => Promise<any>;
+    setTgemGroup: (jid: string, content: import("../Utils/chat-theme.js").ChatThemeContent, options?: any) => Promise<any>;
     issuePrivacyTokens: (jids: string[], timestamp?: number) => Promise<any>;
     assertSessions: (jids: string[], force?: boolean) => Promise<boolean>;
     relayMessage: (jid: string, message: proto.IMessage, { messageId: msgId, participant, additionalAttributes, additionalNodes, useUserDevicesCache, useCachedGroupMetadata, statusJidList }: import("../Types/index.js").MessageRelayOptions) => Promise<string>;

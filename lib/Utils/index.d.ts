@@ -27,6 +27,7 @@ export * from './html-app.js';
 export * from './html-multiplayer.js';
 export * from './link-preview-metadata.js';
 export * from './native-flow.js';
+export * from './chat-theme.js';
 export * from './optional-media.js';
 export * from './payment-messages.js';
 export * from './scheduled-message.js';

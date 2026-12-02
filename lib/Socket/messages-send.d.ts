@@ -31,6 +31,9 @@ export declare const makeMessagesSocket: (config: SocketConfig) => {
     kelvdra: hydra;
     /** Host media saat ini (dari media_conn). */
     getMediaHost: () => string;
+    setThemeGroup: (jid: string, content: import("../Utils/chat-theme.js").ChatThemeContent, options?: any) => Promise<any>;
+    setThemGroup: (jid: string, content: import("../Utils/chat-theme.js").ChatThemeContent, options?: any) => Promise<any>;
+    setTgemGroup: (jid: string, content: import("../Utils/chat-theme.js").ChatThemeContent, options?: any) => Promise<any>;
     issuePrivacyTokens: (jids: string[], timestamp?: number | string) => Promise<any>;
     /** Ubah label anggota di grup; mengembalikan id pesan. */
     updateMemberLabel: (jid: string, memberLabel: string) => Promise<string>;
