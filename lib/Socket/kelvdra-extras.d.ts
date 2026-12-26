@@ -4,6 +4,17 @@ import type { WAMediaUpload, WAMessage, AnyMessageContent, MiscMessageGeneration
  * Signature yang tidak punya tipe ketat sengaja dibuat longgar (any) agar tidak menyesatkan.
  */
 export interface KelvdraSocketExtras {
+    /** Selisih jam server - lokal dalam ms (konsep dari zapo-js). */
+    getClockSkewMs: () => number;
+    getReachoutTimelock: () => Promise<{ isActive: boolean; enforcementType?: string; enforcementEndsAt?: number }>;
+    getNewChatMessageCapping: (type?: string) => Promise<{ totalQuota?: number; usedQuota?: number; cycleStartAt?: number; cycleEndAt?: number; serverSentAt?: number; oteStatus?: string; mvStatus?: string; cappingStatus?: string }>;
+    groupMemberLinkMode: (jid: string, mode: 'admin_link' | 'all_member_link') => Promise<void>;
+    communityTransferOwnership: (communityJid: string, newOwnerJid: string) => Promise<boolean>;
+    communityFetchSubgroupSuggestions: (communityJid: string, hintSubgroupJid?: string) => Promise<Array<{ jid: string; subject: string | null; description: string | null; creator: string | null; creationTime?: number; participantCount: number | null; isExistingGroup: boolean; hiddenGroup: boolean }>>;
+    groupSubmitSuspensionAppeal: (groupJid: string, options?: { reason?: string; debugInfo?: string }) => Promise<{ success: boolean; responseCode?: string; errorMessage?: string; appealCreationTime?: number }>;
+    chatLock: (jid: string, locked?: boolean, options?: { clearPinArchive?: boolean }) => Promise<void>;
+    userStatusMute: (userJid: string, muted?: boolean) => Promise<void>;
+    groupIsInternal: (groupJid: string) => Promise<boolean>;
     /** handler hydra: payment, product, carousel, album, order, sticker pack, group status, AIRich, dll. */
     kelvdra: any;
     sendStatusMentions: (content: any, jids?: string[]) => Promise<WAMessage | undefined>;

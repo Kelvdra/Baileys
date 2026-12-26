@@ -78,6 +78,15 @@ export type ChatModification = {
 } | {
     clear: boolean;
     lastMessages: LastMessageList;
+    /** false = pesan berbintang dipertahankan (default true) */
+    deleteStarred?: boolean;
+    deleteMedia?: boolean;
+} | {
+    /** kunci / buka kunci chat (Chat Lock) */
+    lock: boolean;
+} | {
+    /** bisukan / aktifkan status milik satu user (jid = jid user) */
+    userStatusMute: boolean;
 } | {
     deleteForMe: {
         deleteMedia: boolean;

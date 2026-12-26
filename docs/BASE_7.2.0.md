@@ -30,3 +30,24 @@ Typing method kelvdra ada di `Socket/kelvdra-extras.d.ts` (sebagian longgar `any
 ### Membandingkan stanza AIRich base lama vs base baru
 Jalankan bot dengan level log `trace`, kirim satu pesan AIRich, lalu ambil baris yang memuat `xml send` untuk stanza `<message ...>`.
 Bandingkan atribut dan node anak antara base lama dan base baru (mis. `<bot>`, `<biz>`, `<meta>`, `mediatype`, `edit`).
+
+## Fitur dari zapo-js (konsep, MIT)
+Ditulis ulang untuk gaya Baileys di `lib/Utils/zapo-extras.js`; yang diambil hanya doc-id MEX, bentuk variabel, dan bentuk IQ dari zapo-js 1.13.0 (vinikjkkj). Belum diuji ke WhatsApp asli.
+- `sock.getClockSkewMs()` selisih jam server dan lokal (ms).
+- `sock.getReachoutTimelock()` status batas reachout akun.
+- `sock.getNewChatMessageCapping(type?)` kuota pesan ke chat baru.
+- `sock.groupMemberLinkMode(jid, 'admin_link' | 'all_member_link')`.
+- `sock.communityTransferOwnership(communityJid, newOwnerJid)`.
+- `sock.communityFetchSubgroupSuggestions(communityJid, hintSubgroupJid?)`.
+- `sock.groupSubmitSuspensionAppeal(groupJid, { reason, debugInfo })`.
+- `sock.groupIsInternal(groupJid)`.
+Tidak diport (butuh proto/skema app-state yang tidak bisa diverifikasi di sini): chat lock, clearChat/deleteMessageForMe versi zapo, mute status per user.
+Username, share-history mode, dan app-state dasar sudah ada di base ini.
+
+### Tambahan app-state (dari zapo-js + diverifikasi dengan protococktail 3.1058448691.0)
+- `sock.chatModify({ lock: true|false }, jid)` dan helper `sock.chatLock(jid, locked, { clearPinArchive })` (otomatis unpin + unarchive saat mengunci).
+- `sock.chatModify({ userStatusMute: true|false }, userJid)` dan helper `sock.userStatusMute(userJid, muted)`.
+- `chatModify({ clear: true, lastMessages, deleteStarred?, deleteMedia? }, jid)`: opsi baru; default tetap sama seperti sebelumnya.
+- `deleteForMe` sekarang menyertakan `participant` di index untuk pesan grup (sesuai skema WA Web); tanpa participant tetap `'0'`.
+- Proto `LockChatAction`, `UserStatusMuteAction`, `ClearChatAction`, `DeleteMessageForMeAction` ada di protococktail; 6 doc-id MEX di atas cocok dengan `protococktail/mex` (nama root dan variabel sama).
+- Field proto yang dipakai kelvdra (richResponseMessage, botForwardedMessage, stickerPackMessage, albumMessage, unifiedResponse, tableMetadata, codeMetadata, dll) ditemukan di protococktail. Pengecekan bentuk lengkap belum dilakukan.
