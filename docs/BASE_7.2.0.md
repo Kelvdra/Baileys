@@ -51,3 +51,6 @@ Username, share-history mode, dan app-state dasar sudah ada di base ini.
 - `deleteForMe` sekarang menyertakan `participant` di index untuk pesan grup (sesuai skema WA Web); tanpa participant tetap `'0'`.
 - Proto `LockChatAction`, `UserStatusMuteAction`, `ClearChatAction`, `DeleteMessageForMeAction` ada di protococktail; 6 doc-id MEX di atas cocok dengan `protococktail/mex` (nama root dan variabel sama).
 - Field proto yang dipakai kelvdra (richResponseMessage, botForwardedMessage, stickerPackMessage, albumMessage, unifiedResponse, tableMetadata, codeMetadata, dll) ditemukan di protococktail. Pengecekan bentuk lengkap belum dilakukan.
+
+### base.2
+- `groupMemberLinkMode` kini mencoba MEX `UpdateGroupProperty` (`update.member_link_mode`) dulu, lalu IQ `w:g2` dengan timeout 15 detik. Sebelumnya hanya IQ dan bisa timeout.
